@@ -1,91 +1,33 @@
-<div align="center">
+<p align="center">
+  <img src="./banner.svg" width="100%" alt="NJUJ: ivory letterforms on charcoal, circled by a thin tilted ring of light that passes behind the letters"/>
+</p>
 
-<img src="./banner.svg" alt="Cryptid Security" width="100%" />
+<p align="center"><b>Offline tools for malware analysis and incident response.</b></p>
 
-<br/>
+## Featured work
 
-**Open-source defensive security tooling — malware analysis, reverse engineering, DFIR, and application security.**
+Selected projects from NJUJ’s founder, [@njuj](https://github.com/njuj).
 
-<br/>
+### [unmask](https://github.com/njuj/unmask)
 
-[![Website](https://img.shields.io/badge/website-cryptid--security.github.io-e3bd76?style=flat-square&labelColor=0c1411&logo=githubpages&logoColor=white)](https://cryptid-security.github.io)
+<p align="center">
+  <a href="https://github.com/njuj/unmask"><img src="./unmask.svg" width="100%" alt="unmask: nested ZIP, loader and resource layers peeled down to an XWorm 5.6 payload, with its C2, key, mutex and Telegram bot read out"/></a>
+</p>
 
-![Tools](https://img.shields.io/badge/tools-15-c6922f?style=flat-square&labelColor=0c1411)
-![Dependencies](https://img.shields.io/badge/runtime_deps-zero_by_design-e3bd76?style=flat-square&labelColor=0c1411)
-![Tested](https://img.shields.io/badge/every_tool-fully_tested-c6922f?style=flat-square&labelColor=0c1411)
-![Offline](https://img.shields.io/badge/analysis-offline_first-e3bd76?style=flat-square&labelColor=0c1411)
-![License](https://img.shields.io/badge/license-MIT-e8e3d6?style=flat-square&labelColor=0c1411)
+Give it a suspicious ZIP or EXE and it follows the delivery chain down to the njRAT or XWorm inside, then decrypts the config: C2 server, keys, mutex, Telegram bot, and where to report each one. It never runs the sample and never contacts the C2.
 
-</div>
+**[Open unmask →](https://github.com/njuj/unmask)** · Python · MIT
 
----
+### [ghost-hunter](https://github.com/njuj/ghost-hunter)
 
-## About
+<p align="center">
+  <a href="https://github.com/njuj/ghost-hunter"><img src="./ghost-hunter.svg" width="100%" alt="ghost-hunter: a process memory map in which one unbacked, executable region with an MZ header and a thread inside is flagged as injected code"/></a>
+</p>
 
-**Cryptid Security** builds small, auditable tools that do one job well — the kind of utilities an analyst actually reaches for during an incident. Every tool is written to run **offline**, with **no runtime dependencies** where the platform allows it, and ships with its **own test suite**. Nothing phones home, nothing is a black box, and every result can be reproduced by hand.
+Point it at a running Windows machine and it finds code injected into live processes: reflective DLLs, shellcode threads, process hollowing, inline and IAT hooks, module stomping and sleep-masked beacons. Read-only, zero dependencies.
 
-> **Trust nothing, verify everything.**
-
-The toolkit spans the full defensive workflow — from pulling a config out of a live RAT, to walking process memory for injected code, to grading a domain's email anti-spoofing posture — and each piece is deliberately kept independent so it can drop into any pipeline.
-
----
-
-## Malware Analysis & Reverse Engineering
-
-| Tool | What it does |
-|------|--------------|
-| [**unmask**](https://github.com/njuj/unmask) | Config extractor for the AsyncRAT / DcRat / VenomRAT family — decrypts and HMAC-verifies the embedded settings (AES + PBKDF2). |
-| [**kira-scan**](https://github.com/njuj/kira-scan) | PE triage with a **pure-Python YARA engine** — strings, conditions, and the `pe` / `math` / `hash` modules, no native deps. |
-| [**ghost-hunter**](https://github.com/njuj/ghost-hunter) | Live memory scanner — finds injected and hollowed code by walking thread stacks and spotting private executable regions. |
-| [**unwrap**](https://github.com/njuj/unwrap) | Dropper unpacker for `.lnk`, `.hta`, and HTML-smuggling containers — pulls the staged payload without executing it. |
-| [**driver-guard**](https://github.com/njuj/driver-guard) | BYOVD analyzer — flags the vulnerable-driver capabilities (arbitrary R/W, process kill) attackers abuse. |
-
-## DFIR & Threat Intelligence
-
-| Tool | What it does |
-|------|--------------|
-| [**evtx-hunter**](https://github.com/njuj/evtx-hunter) | Windows Event Log hunter with its **own Sigma engine** — correlates bursts and decodes obfuscated PowerShell. |
-| [**panoptes**](https://github.com/njuj/panoptes) | PCAP analyzer — detects RAT / Cobalt Strike certificates, DoH, and suspicious TLS by fingerprint. |
-| [**ioc-hunter**](https://github.com/njuj/ioc-hunter) | Turns a threat report into clean, defanged IOCs and **STIX 2.1** bundles — 100% client-side. |
-
-## Application & Supply-Chain Security
-
-| Tool | What it does |
-|------|--------------|
-| [**headerguard**](https://github.com/njuj/headerguard) | HTTP security-header auditor and CSP generator — grades a site and hands back a ready policy. |
-| [**mailguard**](https://github.com/njuj/mailguard) | Email anti-spoofing grader (SPF / DKIM / DMARC / MTA-STS) with a `--fix` that writes the records for you. |
-| [**bundle-leak**](https://github.com/njuj/bundle-leak) | Scans deployed JS bundles and source maps for leaked secrets and recoverable source. |
-| [**slopcheck**](https://github.com/njuj/slopcheck) | Dependency supply-chain risk — OSV advisories, typosquat detection, and secret scanning. |
-| [**provenance**](https://github.com/njuj/provenance) | Verifies PyPI **PEP 740** attestations and checks for starjacking before you install. |
-
-## AI & Content Security
-
-| Tool | What it does |
-|------|--------------|
-| [**unseen**](https://github.com/njuj/unseen) | Reveals hidden text and prompt-injection payloads — zero-width characters, Unicode tricks, invisible PDF layers. |
-
-## System Hardening
-
-| Tool | What it does |
-|------|--------------|
-| [**harden-check**](https://github.com/njuj/harden-check) | Windows security-posture auditor — checks the controls that actually matter and tells you how to fix each gap. |
+**[Open ghost-hunter →](https://github.com/njuj/ghost-hunter)** · Python · MIT
 
 ---
 
-## Engineering principles
-
-- **Zero-dependency by design** — standard library first. Fewer moving parts, a smaller attack surface, nothing to `pip install` on an air-gapped box.
-- **Offline-first** — analysis never requires the network. What does reach out (advisory feeds, DNS) is explicit and optional.
-- **Reproducible** — every result can be checked by hand. No magic, no hidden model, no telemetry.
-- **Tested** — each tool ships with its own suite; a change that breaks behaviour breaks a test first.
-- **One job each** — small tools that compose, not a monolith.
-
----
-
-<div align="center">
-
-**Cryptid Security**
-
-<sub>Defensive tooling for people who read the source.</sub>
-
-</div>
+<p align="center"><b><a href="https://github.com/njuj?tab=repositories">Explore all repositories by @njuj →</a></b></p>
