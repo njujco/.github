@@ -1,2 +1,2 @@
 # .github
-Cryptid Security — organization profile
+NJUJ organization profile. The public profile lives in [`profile/README.md`](profile/README.md).
